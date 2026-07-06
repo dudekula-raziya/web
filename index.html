@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Information System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.container{
+    width:100%;
+    max-width:700px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,.2);
+}
+
+h1{
+    text-align:center;
+    color:#2196f3;
+    margin-bottom:25px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    font-weight:600;
+    margin-bottom:7px;
+    color:#444;
+}
+
+input, textarea{
+    width:100%;
+    padding:13px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    outline:none;
+    transition:.3s;
+    font-size:15px;
+}
+
+input:focus,
+textarea:focus{
+    border-color:#2196f3;
+    box-shadow:0 0 10px rgba(33,150,243,.3);
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+    margin-top:20px;
+}
+
+button{
+    flex:1;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.save{
+    background:#2196f3;
+}
+
+.save:hover{
+    background:#1976d2;
+}
+
+.clear{
+    background:#f44336;
+}
+
+.clear:hover{
+    background:#d32f2f;
+}
+
+.card{
+    margin-top:30px;
+    padding:20px;
+    border-radius:15px;
+    background:#f5f8ff;
+    display:none;
+}
+
+.card h2{
+    color:#2196f3;
+    margin-bottom:15px;
+}
+
+.info{
+    margin:8px 0;
+    font-size:16px;
+}
+
+span{
+    font-weight:bold;
+    color:#333;
+}
+
+@media(max-width:600px){
+    .buttons{
+        flex-direction:column;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>🎓 Student Information System</h1>
+
+<div class="form-group">
+<label>Student Name</label>
+<input type="text" id="name" placeholder="Enter Student Name">
+</div>
+
+<div class="form-group">
+<label>Student ID</label>
+<input type="text" id="id" placeholder="Enter Student ID">
+</div>
+
+<div class="form-group">
+<label>Phone Number</label>
+<input type="tel" id="phone" placeholder="Enter Phone Number">
+</div>
+
+<div class="form-group">
+<label>Parent Name</label>
+<input type="text" id="parent" placeholder="Enter Parent Name">
+</div>
+
+<div class="form-group">
+<label>Parent Phone Number</label>
+<input type="tel" id="parentphone" placeholder="Enter Parent Phone Number">
+</div>
+
+<div class="form-group">
+<label>Class / Course</label>
+<input type="text" id="course" placeholder="Enter Class">
+</div>
+
+<div class="form-group">
+<label>Date of Birth</label>
+<input type="date" id="dob">
+</div>
+
+<div class="form-group">
+<label>Address</label>
+<textarea rows="3" id="address" placeholder="Enter Address"></textarea>
+</div>
+
+<div class="buttons">
+<button class="save" onclick="saveStudent()">💾 Save</button>
+<button class="clear" onclick="clearForm()">🗑 Clear</button>
+</div>
+
+<div class="card" id="card">
+
+<h2>Student Details</h2>
+
+<div class="info"><span>Name:</span> <span id="sname"></span></div>
+
+<div class="info"><span>ID:</span> <span id="sid"></span></div>
+
+<div class="info"><span>Phone:</span> <span id="sphone"></span></div>
+
+<div class="info"><span>Parent:</span> <span id="sparent"></span></div>
+
+<div class="info"><span>Parent Phone:</span> <span id="sparentphone"></span></div>
+
+<div class="info"><span>Class:</span> <span id="scourse"></span></div>
+
+<div class="info"><span>DOB:</span> <span id="sdob"></span></div>
+
+<div class="info"><span>Address:</span> <span id="saddress"></span></div>
+
+</div>
+
+</div>
+
+<script>
+
+function saveStudent(){
+
+let student={
+name:name.value,
+id:id.value,
+phone:phone.value,
+parent:parent.value,
+parentphone:parentphone.value,
+course:course.value,
+dob:dob.value,
+address:address.value
+};
+
+localStorage.setItem("student",JSON.stringify(student));
+
+document.getElementById("card").style.display="block";
+
+sname.innerHTML=student.name;
+sid.innerHTML=student.id;
+sphone.innerHTML=student.phone;
+sparent.innerHTML=student.parent;
+sparentphone.innerHTML=student.parentphone;
+scourse.innerHTML=student.course;
+sdob.innerHTML=student.dob;
+saddress.innerHTML=student.address;
+
+alert("Student Information Saved Successfully!");
+
+}
+
+window.onload=function(){
+
+let data=JSON.parse(localStorage.getItem("student"));
+
+if(data){
+
+card.style.display="block";
+
+sname.innerHTML=data.name;
+sid.innerHTML=data.id;
+sphone.innerHTML=data.phone;
+sparent.innerHTML=data.parent;
+sparentphone.innerHTML=data.parentphone;
+scourse.innerHTML=data.course;
+sdob.innerHTML=data.dob;
+saddress.innerHTML=data.address;
+
+name.value=data.name;
+id.value=data.id;
+phone.value=data.phone;
+parent.value=data.parent;
+parentphone.value=data.parentphone;
+course.value=data.course;
+dob.value=data.dob;
+address.value=data.address;
+
+}
+
+}
+
+function clearForm(){
+
+localStorage.removeItem("student");
+
+document.querySelectorAll("input,textarea").forEach(i=>i.value="");
+
+document.getElementById("card").style.display="none";
+
+}
+
+</script>
+
+</body>
+</html>
